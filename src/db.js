@@ -4,9 +4,10 @@ const { DatabaseSync, backup } = require('node:sqlite');
 const { hashPassword } = require('./auth');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
-const DATA_DIR = path.join(ROOT_DIR, 'data');
-const BACKUP_DIR = path.join(ROOT_DIR, 'backups');
-const UPLOAD_DIR = path.join(ROOT_DIR, 'public', 'uploads');
+const STORAGE_DIR = process.env.STORAGE_DIR ? path.resolve(process.env.STORAGE_DIR) : ROOT_DIR;
+const DATA_DIR = path.join(STORAGE_DIR, 'data');
+const BACKUP_DIR = path.join(STORAGE_DIR, 'backups');
+const UPLOAD_DIR = process.env.STORAGE_DIR ? path.join(STORAGE_DIR, 'uploads') : path.join(ROOT_DIR, 'public', 'uploads');
 const DB_PATH = process.env.HOSTEL_DB_PATH ? path.resolve(process.env.HOSTEL_DB_PATH) : path.join(DATA_DIR, 'hostel.db');
 
 for (const dir of [DATA_DIR, BACKUP_DIR, UPLOAD_DIR]) {

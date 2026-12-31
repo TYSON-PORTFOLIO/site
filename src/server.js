@@ -1,7 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const express = require('express');
-const { db, initDatabase } = require('./db');
+const { db, UPLOAD_DIR, initDatabase } = require('./db');
 const { getValidSession } = require('./auth');
 const publicRoutes = require('./routes/public');
 const adminRoutes = require('./routes/admin');
@@ -14,6 +14,7 @@ initDatabase();
 
 const app = express();
 app.disable('x-powered-by');
+app.set('trust proxy', 1);
 
 // Basic Security Headers
 app.use((_req, res, next) => {
@@ -30,9 +31,14 @@ app.use(express.urlencoded({ extended: true, limit: '2mb' }));
 app.use('/api/public', publicRoutes);
 app.use('/api/admin', adminRoutes);
 
-// Health Check
+// Health Check (verifies Express + SQLite for Render healthCheckPath)
 app.get('/api/health', (_req, res) => {
-  res.json({ ok: true, timestamp: new Date().toISOString() });
+  try {
+    db.prepare('SELECT 1 AS ok').get();
+    return res.json({ ok: true, database: 'connected', timestamp: new Date().toISOString() });
+  } catch (err) {
+    return res.status(500).json({ ok: false, error: err.message });
+  }
 });
 
 // SEO: robots.txt
@@ -121,6 +127,9 @@ app.get(['/admin', '/admin/'], (_req, res) => {
   res.sendFile(path.join(PUBLIC_DIR, 'admin.html'));
 });
 
+// Serve uploaded images (supports external persistent disk via STORAGE_DIR)
+app.use('/uploads', express.static(UPLOAD_DIR));
+
 // Static Assets (after custom `/` handler so SEO placeholders are always populated)
 app.use(express.static(PUBLIC_DIR, { index: false }));
 
@@ -131,9 +140,9 @@ app.use((err, _req, res, _next) => {
 });
 
 if (require.main === module) {
-  app.listen(PORT, () => {
-    console.log(`Priyanka Hostel server running at http://localhost:${PORT}`);
-    console.log(`Owner Admin Dashboard: http://localhost:${PORT}/admin`);
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Priyanka Hostel server running at http://0.0.0.0:${PORT}`);
+    console.log(`Owner Admin Dashboard: http://0.0.0.0:${PORT}/admin`);
   });
 }
 

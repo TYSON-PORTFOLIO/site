@@ -90,16 +90,18 @@ function requireAdmin(db) {
   };
 }
 
-function setSessionCookie(res, token, expiresAt) {
+function setSessionCookie(res, token, expiresAt, isSecure = false) {
   const maxAgeSec = Math.floor((expiresAt - Date.now()) / 1000);
+  const secureFlag = isSecure ? '; Secure' : '';
   res.setHeader(
     'Set-Cookie',
-    `${SESSION_COOKIE_NAME}=${encodeURIComponent(token)}; HttpOnly; Path=/; SameSite=Lax; Max-Age=${maxAgeSec}`
+    `${SESSION_COOKIE_NAME}=${encodeURIComponent(token)}; HttpOnly; Path=/; SameSite=Lax; Max-Age=${maxAgeSec}${secureFlag}`
   );
 }
 
-function clearSessionCookie(res) {
-  res.setHeader('Set-Cookie', `${SESSION_COOKIE_NAME}=; HttpOnly; Path=/; SameSite=Lax; Max-Age=0`);
+function clearSessionCookie(res, isSecure = false) {
+  const secureFlag = isSecure ? '; Secure' : '';
+  res.setHeader('Set-Cookie', `${SESSION_COOKIE_NAME}=; HttpOnly; Path=/; SameSite=Lax; Max-Age=0${secureFlag}`);
 }
 
 module.exports = {

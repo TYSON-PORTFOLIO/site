@@ -85,10 +85,38 @@ On first startup, the SQLite database (`data/hostel.db`) is automatically initia
 
 ## Deployment Instructions
 
-1. Provision a Node.js host (VPS with Ubuntu/Nginx + PM2, Railway, Render, or Fly.io with a persistent volume mounted at `./data`, `./backups`, and `./public/uploads`).
-2. Set environment variables:
-   - `PORT=3000`
-   - `ADMIN_INITIAL_PASSWORD=<strong-password>` *(used on initial database creation)*
-3. Run `npm install --omit=dev && npm start` (or `pm2 start src/server.js --name priyanka-hostel`).
-4. Place Nginx or Caddy in front with HTTPS (Let's Encrypt) proxying to `127.0.0.1:3000`.
-5. Schedule periodic backups or use **Admin -> Security & Backups -> Create Backup**.
+### Option 1: Deploy on Render (Recommended — 1-Click Blueprint)
+
+This repository includes [render.yaml](render.yaml) and [.node-version](.node-version) (`22.14.0`) pre-configured for Render:
+
+1. Go to [Render Dashboard](https://dashboard.render.com/) → **New +** → **Blueprint**.
+2. Connect your GitHub repository `https://github.com/TYSON-PORTFOLIO/site`.
+3. Render automatically detects `render.yaml`:
+   - **Build Command:** `npm install`
+   - **Start Command:** `npm start`
+   - **Health Check Path:** `/api/health`
+   - **Node Version:** `22.14.0` (built-in `node:sqlite`)
+4. Enter your desired `ADMIN_INITIAL_PASSWORD` when prompted, then click **Apply**.
+5. Once live, open `https://<your-service>.onrender.com/admin` and log in with `admin` and your password.
+
+> **Important (Persistent Storage on Render):**
+> - On Render's **Free** plan, the local container disk resets whenever the service spins down or redeploys.
+> - To keep inquiries, room edits, and uploaded photos permanently across deploys on a **Starter+** plan: attach a **Render Disk** mounted at `/var/data` and add the environment variable `STORAGE_DIR=/var/data`.
+
+### Option 2: Manual Render Web Service
+
+- **Runtime:** Node (`NODE_VERSION=22.14.0`)
+- **Build Command:** `npm install`
+- **Start Command:** `npm start`
+- **Health Check Path:** `/api/health`
+- **Environment Variables:**
+  - `NODE_ENV=production`
+  - `NODE_VERSION=22.14.0`
+  - `ADMIN_INITIAL_PASSWORD=<strong-password>`
+
+### Option 3: VPS (Ubuntu / Nginx + PM2)
+
+1. Set environment variables: `PORT=3000`, `ADMIN_INITIAL_PASSWORD=<strong-password>`, and optionally `STORAGE_DIR=/var/data/priyanka-hostel`.
+2. Run `npm install --omit=dev && npm start` (or `pm2 start src/server.js --name priyanka-hostel`).
+3. Place Nginx or Caddy in front with HTTPS (Let's Encrypt) proxying to `127.0.0.1:3000`.
+4. Schedule periodic backups or use **Admin -> Security & Backups -> Create Backup**.

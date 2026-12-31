@@ -100,7 +100,7 @@ router.post('/login', (req, res) => {
 
   loginAttempts.delete(ip);
   const { token, csrfToken, expiresAt } = createSession(db, admin.id);
-  setSessionCookie(res, token, expiresAt);
+  setSessionCookie(res, token, expiresAt, req.secure);
 
   return res.json({
     ok: true,
@@ -114,7 +114,7 @@ router.post('/logout', (req, res) => {
   if (session) {
     db.prepare('DELETE FROM sessions WHERE token = ?').run(session.token);
   }
-  clearSessionCookie(res);
+  clearSessionCookie(res, req.secure);
   return res.json({ ok: true });
 });
 
@@ -140,7 +140,7 @@ router.post('/change-password', (req, res) => {
   // Rotate session on password change
   db.prepare('DELETE FROM sessions WHERE admin_id = ?').run(admin.id);
   const { token, csrfToken, expiresAt } = createSession(db, admin.id);
-  setSessionCookie(res, token, expiresAt);
+  setSessionCookie(res, token, expiresAt, req.secure);
 
   return res.json({
     ok: true,

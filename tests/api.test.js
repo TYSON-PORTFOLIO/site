@@ -43,7 +43,13 @@ async function runTests() {
   }
 
   try {
-    // 1. SEO & Public HTML
+    // 1. SEO, Health Check & Reverse-Proxy HTTPS
+    const healthRes = await req('/api/health');
+    assert.equal(healthRes.status, 200);
+    const healthBody = await healthRes.json();
+    assert.equal(healthBody.ok, true);
+    assert.equal(healthBody.database, 'connected');
+
     const homeRes = await req('/');
     assert.equal(homeRes.status, 200);
     const homeHtml = await homeRes.text();
@@ -54,9 +60,11 @@ async function runTests() {
     assert.equal(robotsRes.status, 200);
     assert.match(await robotsRes.text(), /Disallow: \/admin/);
 
-    const sitemapRes = await req('/sitemap.xml');
+    const sitemapRes = await req('/sitemap.xml', { headers: { 'X-Forwarded-Proto': 'https' } });
     assert.equal(sitemapRes.status, 200);
-    assert.match(await sitemapRes.text(), /<urlset/);
+    const sitemapText = await sitemapRes.text();
+    assert.match(sitemapText, /<urlset/);
+    assert.match(sitemapText, /https:\/\//);
 
     // 2. Public Site Data Truthfulness
     const siteRes = await req('/api/public/site');

@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "Full-stack website, admission inquiry system, and owner admin dashboard for Priyanka Girls and Boys Hostel, Anandpuri, Patna.",
   "main": "src/server.js",
+  "engines": {
+    "node": ">=22.13.0"
+  },
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",

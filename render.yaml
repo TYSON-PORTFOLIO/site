@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: priyanka-hostel-web
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22.14.0
+      - key: ADMIN_INITIAL_PASSWORD
+        sync: false
+    # Optional (Recommended for paid Starter+ plan to keep SQLite & uploads permanent across deploys):
+    # disk:
+    #   name: priyanka-hostel-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
+    # And add envVar:
+    #   - key: STORAGE_DIR
+    #     value: /var/data
