@@ -9,7 +9,8 @@
   "scripts": {
     "start": "node --disable-warning=ExperimentalWarning src/server.js",
     "dev": "node --disable-warning=ExperimentalWarning --watch src/server.js",
-    "test": "node --disable-warning=ExperimentalWarning tests/api.test.js"
+    "test": "node --disable-warning=ExperimentalWarning tests/api.test.js",
+    "hash-password": "node scripts/hash-password.js"
   },
   "keywords": [
     "hostel",

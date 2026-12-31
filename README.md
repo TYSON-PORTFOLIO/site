@@ -56,9 +56,17 @@ tyson/
    - **Public Website:** `http://localhost:3000/`
    - **Owner Admin Panel:** `http://localhost:3000/admin`
 
-## Default Owner Admin Credentials
+## Owner Admin Authentication & Encrypted `.env`
 
-> **Important:** Log in at `/admin`, go to **Security & Backups**, and change your password immediately before deploying publicly.
+Admin passwords are **never stored in plain text** anywhere — neither in SQLite nor in `.env`:
+
+1. Generate an encrypted (`scrypt` salted hash) password for `.env` or Render:
+   ```bash
+   npm run hash-password -- "YourStrongPassword123"
+   ```
+2. Copy `.env.example` to `.env` (gitignored) and paste the output `ADMIN_PASSWORD_HASH=...`.
+3. On first boot without `ADMIN_PASSWORD_HASH`, the server generates a random one-time password, saves its `scrypt` hash into both SQLite and `.env`, and prints the one-time password once in the server console.
+4. When you change your password inside `/admin` → **Security & Backups**, both SQLite and local `.env` are automatically updated with the new `scrypt` hash.
 
 ## Key Features Implemented
 
@@ -92,7 +100,7 @@ This repository includes [render.yaml](render.yaml) and [.node-version](.node-ve
    - **Start Command:** `npm start`
    - **Health Check Path:** `/api/health`
    - **Node Version:** `22.14.0` (built-in `node:sqlite`)
-4. Enter your desired `ADMIN_INITIAL_PASSWORD` when prompted, then click **Apply**.
+4. Generate your encrypted `ADMIN_PASSWORD_HASH` locally via `npm run hash-password -- "YourStrongPassword123"` and paste that `salt:hash` value into `ADMIN_PASSWORD_HASH` when Render prompts during Blueprint setup (so even Render never stores your plain-text password).
 5. Once live, open `https://<your-service>.onrender.com/admin` and log in with `admin` and your password.
 
 > **Important (Persistent Storage on Render):**
@@ -108,11 +116,11 @@ This repository includes [render.yaml](render.yaml) and [.node-version](.node-ve
 - **Environment Variables:**
   - `NODE_ENV=production`
   - `NODE_VERSION=22.14.0`
-  - `ADMIN_INITIAL_PASSWORD=<strong-password>`
+  - `ADMIN_PASSWORD_HASH=<generated-scrypt-hash>`
 
 ### Option 3: VPS (Ubuntu / Nginx + PM2)
 
-1. Set environment variables: `PORT=3000`, `ADMIN_INITIAL_PASSWORD=<strong-password>`, and optionally `STORAGE_DIR=/var/data/priyanka-hostel`.
+1. Set environment variables: `PORT=3000`, `ADMIN_PASSWORD_HASH=<generated-scrypt-hash>`, and optionally `STORAGE_DIR=/var/data/priyanka-hostel`.
 2. Run `npm install --omit=dev && npm start` (or `pm2 start src/server.js --name priyanka-hostel`).
 3. Place Nginx or Caddy in front with HTTPS (Let's Encrypt) proxying to `127.0.0.1:3000`.
 4. Schedule periodic backups or use **Admin -> Security & Backups -> Create Backup**.

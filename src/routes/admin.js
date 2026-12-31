@@ -21,6 +21,7 @@ const {
   setSessionCookie,
   clearSessionCookie
 } = require('../auth');
+const { upsertEnvVar } = require('../env');
 const { uploadImage } = require('../upload');
 
 const router = express.Router();
@@ -37,7 +38,7 @@ function checkLoginRateLimit(ip) {
   }
   entry.count += 1;
   loginAttempts.set(ip, entry);
-  return entry.count <= 15;
+  return entry.count <= 8;
 }
 
 function cleanStr(val, max = 2000) {
@@ -125,8 +126,10 @@ router.post('/change-password', (req, res) => {
   const currentPassword = typeof req.body?.currentPassword === 'string' ? req.body.currentPassword : '';
   const newPassword = typeof req.body?.newPassword === 'string' ? req.body.newPassword : '';
 
-  if (!currentPassword || newPassword.length < 8) {
-    return res.status(400).json({ error: 'New password must be at least 8 characters long.' });
+  if (!currentPassword || newPassword.length < 8 || !/[A-Za-z]/.test(newPassword) || !/\d/.test(newPassword)) {
+    return res.status(400).json({
+      error: 'New password must be at least 8 characters and include both letters and numbers.'
+    });
   }
 
   const admin = db.prepare('SELECT id, password_hash FROM admins WHERE id = ?').get(req.adminSession.admin_id);
@@ -137,6 +140,11 @@ router.post('/change-password', (req, res) => {
   const nextHash = hashPassword(newPassword);
   db.prepare("UPDATE admins SET password_hash = ?, updated_at = datetime('now') WHERE id = ?").run(nextHash, admin.id);
 
+  // Also sync encrypted scrypt hash to local .env if present
+  const envUpdated = fs.existsSync(path.resolve(__dirname, '..', '..', '.env'))
+    ? upsertEnvVar('ADMIN_PASSWORD_HASH', nextHash)
+    : false;
+
   // Rotate session on password change
   db.prepare('DELETE FROM sessions WHERE admin_id = ?').run(admin.id);
   const { token, csrfToken, expiresAt } = createSession(db, admin.id);
@@ -145,7 +153,10 @@ router.post('/change-password', (req, res) => {
   return res.json({
     ok: true,
     csrfToken,
-    message: 'Password updated successfully.'
+    envUpdated,
+    message: envUpdated
+      ? 'Password updated & encrypted hash synced in SQLite and .env.'
+      : 'Password updated & encrypted in database.'
   });
 });
 

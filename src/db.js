@@ -1,7 +1,9 @@
 const fs = require('node:fs');
 const path = require('node:path');
+const crypto = require('node:crypto');
 const { DatabaseSync, backup } = require('node:sqlite');
 const { hashPassword } = require('./auth');
+const { upsertEnvVar } = require('./env');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
 const STORAGE_DIR = process.env.STORAGE_DIR ? path.resolve(process.env.STORAGE_DIR) : ROOT_DIR;
@@ -184,14 +186,29 @@ function initDatabase() {
   seedInitialData();
 }
 
+function isValidScryptHash(val) {
+  return typeof val === 'string' && /^[0-9a-f]{32}:[0-9a-f]{128}$/i.test(val.trim());
+}
+
 function seedInitialData() {
   const adminCount = db.prepare('SELECT COUNT(*) AS count FROM admins').get().count;
   if (adminCount === 0) {
-    const defaultPass = process.env.ADMIN_INITIAL_PASSWORD || 'Priyanka@2026';
-    db.prepare('INSERT INTO admins (username, password_hash) VALUES (?, ?)').run(
-      'admin',
-      hashPassword(defaultPass)
-    );
+    let passwordHash = '';
+    if (isValidScryptHash(process.env.ADMIN_PASSWORD_HASH)) {
+      passwordHash = process.env.ADMIN_PASSWORD_HASH.trim();
+    } else if (process.env.ADMIN_INITIAL_PASSWORD && process.env.ADMIN_INITIAL_PASSWORD.length >= 8) {
+      passwordHash = hashPassword(process.env.ADMIN_INITIAL_PASSWORD);
+    } else {
+      const generated = crypto.randomBytes(12).toString('base64url');
+      passwordHash = hashPassword(generated);
+      upsertEnvVar('ADMIN_PASSWORD_HASH', passwordHash);
+      console.log('==========================================================');
+      console.log('[FIRST BOOT] Admin account initialized (username: admin)');
+      console.log(`[FIRST BOOT] One-time password: ${generated}`);
+      console.log('[FIRST BOOT] Encrypted hash saved to .env and SQLite.');
+      console.log('==========================================================');
+    }
+    db.prepare('INSERT INTO admins (username, password_hash) VALUES (?, ?)').run('admin', passwordHash);
   }
 
   const contentCount = db.prepare('SELECT COUNT(*) AS count FROM site_content').get().count;

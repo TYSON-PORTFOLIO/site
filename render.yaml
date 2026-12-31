@@ -11,7 +11,7 @@ services:
         value: production
       - key: NODE_VERSION
         value: 22.14.0
-      - key: ADMIN_INITIAL_PASSWORD
+      - key: ADMIN_PASSWORD_HASH
         sync: false
     # Optional (Recommended for paid Starter+ plan to keep SQLite & uploads permanent across deploys):
     # disk:

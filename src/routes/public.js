@@ -4,6 +4,20 @@ const { getValidSession } = require('../auth');
 
 const router = express.Router();
 
+const inquiryRateLimits = new Map();
+function checkInquiryRateLimit(ip) {
+  const now = Date.now();
+  const windowMs = 15 * 60 * 1000;
+  const entry = inquiryRateLimits.get(ip) || { count: 0, resetAt: now + windowMs };
+  if (now > entry.resetAt) {
+    entry.count = 0;
+    entry.resetAt = now + windowMs;
+  }
+  entry.count += 1;
+  inquiryRateLimits.set(ip, entry);
+  return entry.count <= 20;
+}
+
 function cleanStr(val, max = 1000) {
   if (typeof val !== 'string') return '';
   return val.trim().slice(0, max);
@@ -57,6 +71,9 @@ router.get('/site', (req, res) => {
 
 router.post('/inquiries', (req, res) => {
   try {
+    if (!checkInquiryRateLimit(req.ip || 'unknown')) {
+      return res.status(429).json({ error: 'Too many inquiries submitted recently. Please wait a few minutes or contact us on WhatsApp.' });
+    }
     const fullName = cleanStr(req.body?.full_name, 100);
     const rawPhone = cleanStr(req.body?.mobile_number, 30);
     const hostelPreference = cleanStr(req.body?.hostel_preference, 40) || 'General Inquiry';

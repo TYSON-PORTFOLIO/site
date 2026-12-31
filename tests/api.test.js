@@ -6,6 +6,10 @@ const assert = require('node:assert/strict');
 const tempDbPath = path.join(os.tmpdir(), `priyanka-hostel-test-${Date.now()}.db`);
 process.env.HOSTEL_DB_PATH = tempDbPath;
 
+const { hashPassword } = require('../src/auth');
+const TEST_ADMIN_PASS = 'TestAdminPass123';
+process.env.ADMIN_PASSWORD_HASH = hashPassword(TEST_ADMIN_PASS);
+
 const { app } = require('../src/server');
 
 // Minimal valid 1x1 PNG buffer
@@ -118,7 +122,7 @@ async function runTests() {
     const loginRes = await req('/api/admin/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ username: 'admin', password: process.env.ADMIN_INITIAL_PASSWORD || 'Priyanka@2026' })
+      body: JSON.stringify({ username: 'admin', password: TEST_ADMIN_PASS })
     });
     assert.equal(loginRes.status, 200);
     const loginBody = await loginRes.json();
@@ -200,7 +204,7 @@ async function runTests() {
     const passChange = await req('/api/admin/change-password', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ currentPassword: process.env.ADMIN_INITIAL_PASSWORD || 'Priyanka@2026', newPassword: 'NewStrongPassword!99' })
+      body: JSON.stringify({ currentPassword: TEST_ADMIN_PASS, newPassword: 'NewStrongPassword99' })
     });
     assert.equal(passChange.status, 200);
     csrfToken = (await passChange.json()).csrfToken;

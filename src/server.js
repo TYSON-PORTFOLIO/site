@@ -1,5 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
+require('./env').loadEnv();
 const express = require('express');
 const { db, UPLOAD_DIR, initDatabase } = require('./db');
 const { getValidSession } = require('./auth');
@@ -16,11 +17,15 @@ const app = express();
 app.disable('x-powered-by');
 app.set('trust proxy', 1);
 
-// Basic Security Headers
-app.use((_req, res, next) => {
+// Security Headers
+app.use((req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  if (req.secure) {
+    res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  }
   next();
 });
 
