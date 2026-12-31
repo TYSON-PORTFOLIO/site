@@ -215,7 +215,19 @@ async function runTests() {
     const afterLogout = await req('/api/admin/dashboard');
     assert.equal(afterLogout.status, 401);
 
-    console.log('ALL 9 API INTEGRATION & SECURITY TESTS PASSED!');
+    // 10. Verify ADMIN_RESET_FROM_ENV + plain ADMIN_PASSWORD_HASH auto-hashing fallback
+    process.env.ADMIN_PASSWORD_HASH = 'RenderPlainPass123';
+    process.env.ADMIN_RESET_FROM_ENV = 'true';
+    const { initDatabase } = require('../src/db');
+    initDatabase();
+    const resetLogin = await req('/api/admin/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: 'admin', password: 'RenderPlainPass123' })
+    });
+    assert.equal(resetLogin.status, 200);
+
+    console.log('ALL 10 API INTEGRATION & SECURITY TESTS PASSED!');
   } finally {
     server.close();
     for (const ext of ['', '-wal', '-shm']) {

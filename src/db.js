@@ -190,14 +190,29 @@ function isValidScryptHash(val) {
   return typeof val === 'string' && /^[0-9a-f]{32}:[0-9a-f]{128}$/i.test(val.trim());
 }
 
+function resolveEnvPasswordHash() {
+  const rawHashEnv = (process.env.ADMIN_PASSWORD_HASH || '').trim();
+  if (isValidScryptHash(rawHashEnv)) {
+    return { passwordHash: rawHashEnv, generated: null };
+  }
+  if (rawHashEnv.length >= 8) {
+    console.warn('[SECURITY] ADMIN_PASSWORD_HASH was plain text; hashing with scrypt before storing in SQLite.');
+    return { passwordHash: hashPassword(rawHashEnv), generated: null };
+  }
+  if (process.env.ADMIN_INITIAL_PASSWORD && process.env.ADMIN_INITIAL_PASSWORD.length >= 8) {
+    return { passwordHash: hashPassword(process.env.ADMIN_INITIAL_PASSWORD), generated: null };
+  }
+  return null;
+}
+
 function seedInitialData() {
   const adminCount = db.prepare('SELECT COUNT(*) AS count FROM admins').get().count;
+  const fromEnv = resolveEnvPasswordHash();
+
   if (adminCount === 0) {
     let passwordHash = '';
-    if (isValidScryptHash(process.env.ADMIN_PASSWORD_HASH)) {
-      passwordHash = process.env.ADMIN_PASSWORD_HASH.trim();
-    } else if (process.env.ADMIN_INITIAL_PASSWORD && process.env.ADMIN_INITIAL_PASSWORD.length >= 8) {
-      passwordHash = hashPassword(process.env.ADMIN_INITIAL_PASSWORD);
+    if (fromEnv) {
+      passwordHash = fromEnv.passwordHash;
     } else {
       const generated = crypto.randomBytes(12).toString('base64url');
       passwordHash = hashPassword(generated);
@@ -209,6 +224,12 @@ function seedInitialData() {
       console.log('==========================================================');
     }
     db.prepare('INSERT INTO admins (username, password_hash) VALUES (?, ?)').run('admin', passwordHash);
+  } else if (process.env.ADMIN_RESET_FROM_ENV === 'true' && fromEnv) {
+    db.prepare("UPDATE admins SET password_hash = ?, updated_at = datetime('now') WHERE username = 'admin'").run(
+      fromEnv.passwordHash
+    );
+    db.prepare('DELETE FROM sessions').run();
+    console.log('[SECURITY] Admin password reset from environment variable.');
   }
 
   const contentCount = db.prepare('SELECT COUNT(*) AS count FROM site_content').get().count;
