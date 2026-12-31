@@ -58,10 +58,6 @@ tyson/
 
 ## Default Owner Admin Credentials
 
-On first startup, the SQLite database (`data/hostel.db`) is automatically initialized and seeded with:
-- **Username:** `admin`
-- **Password:** `Priyanka@2026` *(or set `ADMIN_INITIAL_PASSWORD` environment variable before first boot)*
-
 > **Important:** Log in at `/admin`, go to **Security & Backups**, and change your password immediately before deploying publicly.
 
 ## Key Features Implemented
