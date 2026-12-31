@@ -5,10 +5,8 @@ const assert = require('node:assert/strict');
 
 const tempDbPath = path.join(os.tmpdir(), `priyanka-hostel-test-${Date.now()}.db`);
 process.env.HOSTEL_DB_PATH = tempDbPath;
-
-const { hashPassword } = require('../src/auth');
-const TEST_ADMIN_PASS = 'TestAdminPass123';
-process.env.ADMIN_PASSWORD_HASH = hashPassword(TEST_ADMIN_PASS);
+delete process.env.ADMIN_PASSWORD_HASH;
+const TEST_ADMIN_PASS = process.env.ADMIN_INITIAL_PASSWORD || 'Priyanka@2026';
 
 const { app } = require('../src/server');
 
@@ -215,15 +213,15 @@ async function runTests() {
     const afterLogout = await req('/api/admin/dashboard');
     assert.equal(afterLogout.status, 401);
 
-    // 10. Verify ADMIN_RESET_FROM_ENV + plain ADMIN_PASSWORD_HASH auto-hashing fallback
-    process.env.ADMIN_PASSWORD_HASH = 'RenderPlainPass123';
+    // 10. Verify ADMIN_RESET_FROM_ENV with normal ADMIN_INITIAL_PASSWORD
+    process.env.ADMIN_INITIAL_PASSWORD = 'RenderNormalPass123';
     process.env.ADMIN_RESET_FROM_ENV = 'true';
     const { initDatabase } = require('../src/db');
     initDatabase();
     const resetLogin = await req('/api/admin/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ username: 'admin', password: 'RenderPlainPass123' })
+      body: JSON.stringify({ username: 'admin', password: 'RenderNormalPass123' })
     });
     assert.equal(resetLogin.status, 200);
 

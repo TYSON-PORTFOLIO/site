@@ -21,7 +21,6 @@ const {
   setSessionCookie,
   clearSessionCookie
 } = require('../auth');
-const { upsertEnvVar } = require('../env');
 const { uploadImage } = require('../upload');
 
 const router = express.Router();
@@ -140,11 +139,6 @@ router.post('/change-password', (req, res) => {
   const nextHash = hashPassword(newPassword);
   db.prepare("UPDATE admins SET password_hash = ?, updated_at = datetime('now') WHERE id = ?").run(nextHash, admin.id);
 
-  // Also sync encrypted scrypt hash to local .env if present
-  const envUpdated = fs.existsSync(path.resolve(__dirname, '..', '..', '.env'))
-    ? upsertEnvVar('ADMIN_PASSWORD_HASH', nextHash)
-    : false;
-
   // Rotate session on password change
   db.prepare('DELETE FROM sessions WHERE admin_id = ?').run(admin.id);
   const { token, csrfToken, expiresAt } = createSession(db, admin.id);
@@ -153,10 +147,7 @@ router.post('/change-password', (req, res) => {
   return res.json({
     ok: true,
     csrfToken,
-    envUpdated,
-    message: envUpdated
-      ? 'Password updated & encrypted hash synced in SQLite and .env.'
-      : 'Password updated & encrypted in database.'
+    message: 'Password updated successfully.'
   });
 });
 
