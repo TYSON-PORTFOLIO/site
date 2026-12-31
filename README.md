@@ -1,0 +1,94 @@
+# Priyanka Girls and Boys Hostel — Full-Stack Website & Owner Admin Dashboard
+
+Complete full-stack hostel website, admission inquiry system, WhatsApp integration, and owner admin panel for **Priyanka Girls and Boys Hostel** (Pani Tanki, N. College, Boring Road, Anandpuri, Patna, Bihar 800013).
+
+## Project Folder Structure
+
+```text
+tyson/
+├── package.json              # Node.js dependencies & scripts
+├── README.md                 # Setup, credentials, backup & deployment guide
+├── .gitignore
+├── src/
+│   ├── server.js             # Express server, security headers, SEO injection (/robots.txt, /sitemap.xml)
+│   ├── db.js                 # Node built-in SQLite (node:sqlite) schema, seeding & online backup
+│   ├── auth.js               # scrypt password hashing, HttpOnly sessions & CSRF validation
+│   ├── upload.js             # Multer image upload handler (JPG/PNG/WebP, 5 MB limit)
+│   └── routes/
+│       ├── public.js         # Public website API, ?preview=1 support, inquiry submission
+│       └── admin.js          # Protected /api/admin/* endpoints for owner management
+├── public/
+│   ├── index.html            # Public website (White, Navy Blue & Purple theme)
+│   ├── admin.html            # Mobile-friendly Owner Admin Dashboard (/admin)
+│   ├── css/
+│   │   ├── main.css          # Public styles
+│   │   └── admin.css         # Admin dashboard styles
+│   ├── js/
+│   │   ├── main.js           # Public interactivity, WhatsApp builder, lightbox, form validation
+│   │   └── admin.js          # Admin SPA, draft/publish workflow, CRUD, backups
+│   └── uploads/              # Uploaded hostel/room/gallery images
+├── data/
+│   └── hostel.db             # Auto-created persistent SQLite database
+├── backups/                  # SQLite backups created from Admin -> Security & Backups
+└── tests/
+    └── api.test.js           # Automated API integration & security verification tests
+```
+
+## Installation & Running Locally
+
+### Prerequisites
+- **Node.js v22.5+ or v24+/v26+** (uses built-in `node:sqlite` with zero native build tools required)
+
+### Steps
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Start the application:
+   ```bash
+   npm start
+   ```
+   Or for development with auto-reload:
+   ```bash
+   npm run dev
+   ```
+3. Open in your browser:
+   - **Public Website:** `http://localhost:3000/`
+   - **Owner Admin Panel:** `http://localhost:3000/admin`
+
+## Default Owner Admin Credentials
+
+On first startup, the SQLite database (`data/hostel.db`) is automatically initialized and seeded with:
+- **Username:** `admin`
+- **Password:** `Priyanka@2026` *(or set `ADMIN_INITIAL_PASSWORD` environment variable before first boot)*
+
+> **Important:** Log in at `/admin`, go to **Security & Backups**, and change your password immediately before deploying publicly.
+
+## Key Features Implemented
+
+- **Public Website (`/`):**
+  - Modern White, Navy Blue & Purple UI responsive across Android, iOS, tablets, and desktops.
+  - Independent **Boys Hostel** and **Girls Hostel** sections.
+  - **Rooms & Pricing** with filter tabs; rooms without an owner-set price automatically display `"Contact us for the latest room pricing."`
+  - **Facilities & Amenities** showing owner-activated facilities as `"Available"` and unconfirmed ones as `"Confirm with Management"`.
+  - **Photo Gallery** with category filtering and full-screen Lightbox viewer.
+  - **Verified Google Rating (`4.6/5` · `19 Reviews`)** and `"View on Google"` link without fabricated testimonials.
+  - **Admission Inquiry System** + **Quick Contact Form** saving to SQLite with validation and post-submit WhatsApp handoff.
+  - **Floating WhatsApp Icon** (`+91 87098 64804`) + context-specific WhatsApp messages for Homepage, Boys, Girls, Rooms, Admission, and Contact.
+  - **SEO:** Server-injected meta tags, `LodgingBusiness` JSON-LD schema, `/robots.txt`, and `/sitemap.xml`.
+
+- **Owner Admin Dashboard (`/admin`):**
+  - Scrypt-hashed passwords, HttpOnly session cookies, CSRF protection, and login rate limiting.
+  - **Draft -> Preview -> Publish -> Cancel** workflow for Website Content and WhatsApp Settings.
+  - Full CRUD for **Rooms**, **Facilities**, **Gallery Photos** (upload, replace, caption, delete), and **Admission Inquiries** (search, filter, status, private owner notes).
+  - **One-Click SQLite Backup, Download & Integrity-Checked Restore**.
+
+## Deployment Instructions
+
+1. Provision a Node.js host (VPS with Ubuntu/Nginx + PM2, Railway, Render, or Fly.io with a persistent volume mounted at `./data`, `./backups`, and `./public/uploads`).
+2. Set environment variables:
+   - `PORT=3000`
+   - `ADMIN_INITIAL_PASSWORD=<strong-password>` *(used on initial database creation)*
+3. Run `npm install --omit=dev && npm start` (or `pm2 start src/server.js --name priyanka-hostel`).
+4. Place Nginx or Caddy in front with HTTPS (Let's Encrypt) proxying to `127.0.0.1:3000`.
+5. Schedule periodic backups or use **Admin -> Security & Backups -> Create Backup**.

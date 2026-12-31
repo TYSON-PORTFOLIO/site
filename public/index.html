@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>__SEO_TITLE__</title>
+  <meta name="description" content="__SEO_DESCRIPTION__" />
+  <meta name="keywords" content="__SEO_KEYWORDS__" />
+  <meta property="og:title" content="__SEO_TITLE__" />
+  <meta property="og:description" content="__SEO_DESCRIPTION__" />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="/css/main.css" />
+
+  <script type="application/ld+json">__JSON_LD__</script>
+</head>
+<body>
+  <!-- Preview Mode Banner (only shown to logged-in owner during ?preview=1) -->
+  <div class="preview-banner hidden" id="previewBanner" role="status">
+    <div class="container preview-banner-inner">
+      <span><i class="fa-solid fa-eye" aria-hidden="true"></i> <strong>Preview Mode:</strong> Viewing unpublished draft changes.</span>
+      <a href="/admin" class="btn btn-sm btn-light"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Admin</a>
+    </div>
+  </div>
+
+  <!-- Top Utility Bar -->
+  <div class="topbar" id="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span id="topbarAddress">Pani Tanki, N. College, Boring Road, Anandpuri, Patna 800013</span></span>
+      </div>
+      <div class="topbar-right">
+        <a href="tel:+918709864804" id="topbarPhoneLink"><i class="fa-solid fa-phone" aria-hidden="true"></i> <span id="topbarPhone">087098 64804</span></a>
+        <span class="topbar-sep" aria-hidden="true">|</span>
+        <span><i class="fa-solid fa-star text-amber" aria-hidden="true"></i> <span id="topbarRating">4.6/5 (19 Reviews)</span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="Priyanka Girls and Boys Hostel home">
+        <span class="brand-mark" id="brandMark" aria-hidden="true">P</span>
+        <img src="" alt="Priyanka Girls and Boys Hostel logo" class="brand-logo-img hidden" id="brandLogoImg" />
+        <span class="brand-text">
+          <span class="brand-name" id="brandName">Priyanka Girls and Boys Hostel</span>
+          <span class="brand-tag" id="brandTagline">Anandpuri · Boring Road · Patna</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <button class="nav-close" id="navClose" type="button" aria-label="Close navigation menu">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About Us</a>
+        <a href="#boys-hostel" class="nav-link">Boys Hostel</a>
+        <a href="#girls-hostel" class="nav-link">Girls Hostel</a>
+        <a href="#rooms" class="nav-link">Rooms</a>
+        <a href="#facilities" class="nav-link">Facilities</a>
+        <a href="#gallery" class="nav-link">Gallery</a>
+        <a href="#reviews" class="nav-link">Reviews</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <a href="#inquiry" class="btn btn-purple nav-mobile-cta">
+          <i class="fa-solid fa-file-pen" aria-hidden="true"></i> Admission Inquiry
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#inquiry" class="btn btn-purple header-cta">
+          <i class="fa-solid fa-file-pen" aria-hidden="true"></i> Admission Inquiry
+        </a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="rating-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="heroRatingBadge">Rated 4.6/5 on Google · 19 Reviews</span>
+          </div>
+
+          <h1 class="hero-title" id="heroHeading">Your Comfortable Stay Starts Here</h1>
+
+          <p class="hero-subtitle" id="heroSubtitle">
+            Find a comfortable place to stay at Priyanka Girls and Boys Hostel, Anandpuri, Patna.
+          </p>
+
+          <div class="hero-wing-pills" aria-label="Choose hostel wing">
+            <a href="#boys-hostel" class="wing-option" id="heroBoysOption">
+              <i class="fa-solid fa-mars" aria-hidden="true"></i>
+              <span>Boys Hostel</span>
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+            <a href="#girls-hostel" class="wing-option" id="heroGirlsOption">
+              <i class="fa-solid fa-venus" aria-hidden="true"></i>
+              <span>Girls Hostel</span>
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#rooms" class="btn btn-white btn-lg">
+              <i class="fa-solid fa-bed" aria-hidden="true"></i> Explore Rooms
+            </a>
+            <a href="#inquiry" class="btn btn-purple btn-lg">
+              <i class="fa-solid fa-file-pen" aria-hidden="true"></i> Admission Inquiry
+            </a>
+            <a href="https://wa.me/918709864804" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg" id="heroWhatsappBtn">
+              <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp Contact
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Hostel quick details">
+          <div class="hero-card-strip" aria-hidden="true"></div>
+          <div class="hero-card-body">
+            <div class="hero-card-head">
+              <div>
+                <h2 class="hero-card-title" id="cardSiteName">Priyanka Girls and Boys Hostel</h2>
+                <p class="hero-card-sub">Boys &amp; Girls Accommodation · Patna</p>
+              </div>
+              <div class="hero-card-score">
+                <span class="score-num" id="cardRatingScore">4.6</span>
+                <span class="score-label" id="cardReviewCount">19 Google Reviews</span>
+              </div>
+            </div>
+
+            <div class="hero-card-rows">
+              <div class="card-row">
+                <span class="card-row-icon" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
+                <div>
+                  <span class="card-row-label">ADDRESS</span>
+                  <p class="card-row-value" id="cardAddress">Pani Tanki, N. College, Boring Road, Anandpuri, Patna, Bihar 800013</p>
+                </div>
+              </div>
+
+              <div class="card-row">
+                <span class="card-row-icon" aria-hidden="true"><i class="fa-solid fa-phone"></i></span>
+                <div>
+                  <span class="card-row-label">PHONE &amp; WHATSAPP</span>
+                  <p class="card-row-value">
+                    <a href="tel:+918709864804" id="cardPhoneLink" class="inline-link">+91 87098 64804</a>
+                  </p>
+                </div>
+              </div>
+
+              <div class="card-row">
+                <span class="card-row-icon" aria-hidden="true"><i class="fa-regular fa-clock"></i></span>
+                <div>
+                  <span class="card-row-label">VISITING &amp; INQUIRIES</span>
+                  <p class="card-row-value" id="cardHours">Contact management for visiting &amp; admission hours</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-card-btns">
+              <a href="tel:+918709864804" id="cardCallBtn" class="btn btn-navy btn-block">
+                <i class="fa-solid fa-phone" aria-hidden="true"></i> Call Now
+              </a>
+              <a href="https://www.google.com/maps/search/?api=1&query=Priyanka+Girls+and+Boys+Hostel+Patna+Bihar" target="_blank" rel="noopener noreferrer" id="cardMapsBtn" class="btn btn-outline-navy btn-block">
+                <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Google Maps
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Trust Summary Strip -->
+    <section class="stats-wrap" aria-label="Verified hostel highlights">
+      <div class="container">
+        <div class="stats">
+          <div class="stat-item">
+            <span class="stat-num" id="statRating">4.6/5</span>
+            <span class="stat-label">GOOGLE RATING</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num" id="statReviews">19</span>
+            <span class="stat-label">GOOGLE REVIEWS</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">Boys &amp; Girls</span>
+            <span class="stat-label">SEPARATE SECTIONS</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">800013</span>
+            <span class="stat-label">ANANDPURI · PATNA</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-visual">
+          <img
+            id="aboutImage"
+            src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=1200&q=80"
+            alt="Priyanka Girls and Boys Hostel representative student accommodation room"
+            loading="lazy"
+          />
+          <div class="about-badge">
+            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+            <span>Anandpuri, Boring Road, Patna</span>
+          </div>
+        </div>
+
+        <div class="about-content">
+          <span class="section-kicker">ABOUT US</span>
+          <h2 class="section-title" id="aboutHeading">A Student Stay Near Boring Road, Anandpuri</h2>
+          <p class="section-lead" id="aboutText">
+            Priyanka Girls and Boys Hostel is located at Pani Tanki, N. College, Boring Road, Anandpuri, Patna, Bihar 800013. We offer accommodation options for both boys and girls in a convenient Patna location. Prospective students and parents can contact our team directly to check current room availability, monthly fees, and admission requirements.
+          </p>
+
+          <div class="about-highlights">
+            <div class="highlight-card">
+              <span class="highlight-icon" aria-hidden="true"><i class="fa-solid fa-map-pin"></i></span>
+              <div>
+                <h3>Hostel Location</h3>
+                <p>Situated at Pani Tanki, N. College, Boring Road, Anandpuri, Patna, Bihar 800013.</p>
+              </div>
+            </div>
+
+            <div class="highlight-card">
+              <span class="highlight-icon" aria-hidden="true"><i class="fa-solid fa-users"></i></span>
+              <div>
+                <h3>Boys &amp; Girls Accommodation</h3>
+                <p>Dedicated sections and inquiry options for both male and female students.</p>
+              </div>
+            </div>
+
+            <div class="highlight-card">
+              <span class="highlight-icon" aria-hidden="true"><i class="fa-solid fa-clipboard-check"></i></span>
+              <div>
+                <h3>Room Availability &amp; Admission</h3>
+                <p>Submit an online admission inquiry or reach us on WhatsApp to confirm room availability and admission details.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="rules-box" id="hostelRulesBox">
+            <h3><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Admission &amp; Hostel Guidelines</h3>
+            <ul id="hostelRulesList">
+              <li>Please contact hostel management directly for current admission rules, required identity documents, and visiting hours.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Boys & Girls Hostel Independent Sections -->
+    <section class="section section--tinted" id="hostel-wings">
+      <div class="container">
+        <div class="section-head-center">
+          <span class="section-kicker">ACCOMMODATION OPTIONS</span>
+          <h2 class="section-title">Boys Hostel &amp; Girls Hostel</h2>
+          <p class="section-lead">Explore dedicated information, room options, and direct inquiry actions for both hostels.</p>
+        </div>
+
+        <div class="wings-stack">
+          <!-- Independent Boys Hostel Section -->
+          <article class="wing-section" id="boys-hostel">
+            <div class="wing-header">
+              <div class="wing-badge wing-badge--navy">
+                <i class="fa-solid fa-mars" aria-hidden="true"></i> BOYS HOSTEL
+              </div>
+              <span class="wing-availability" id="boysAvailabilityNote">
+                Contact management to confirm current Boys Hostel bed availability.
+              </span>
+            </div>
+
+            <div class="wing-body">
+              <div class="wing-info">
+                <h3 id="boysTitle">Boys Hostel Accommodation</h3>
+                <p id="boysDescription">
+                  Accommodation option for male students located at Pani Tanki, N. College, Boring Road, Anandpuri, Patna. Reach out to check current room category availability, monthly charges, and admission formalities.
+                </p>
+
+                <div class="wing-actions">
+                  <button type="button" class="btn btn-navy" data-inquire-hostel="Boys Hostel">
+                    <i class="fa-solid fa-file-pen" aria-hidden="true"></i> Boys Admission Inquiry
+                  </button>
+                  <a href="https://wa.me/918709864804" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" id="boysWhatsappBtn">
+                    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp (Boys Hostel)
+                  </a>
+                </div>
+              </div>
+
+              <div class="wing-rooms-box">
+                <h4>Room Categories for Boys</h4>
+                <div class="wing-room-list" id="boysRoomList"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Independent Girls Hostel Section -->
+          <article class="wing-section" id="girls-hostel">
+            <div class="wing-header">
+              <div class="wing-badge wing-badge--purple">
+                <i class="fa-solid fa-venus" aria-hidden="true"></i> GIRLS HOSTEL
+              </div>
+              <span class="wing-availability" id="girlsAvailabilityNote">
+                Contact management to confirm current Girls Hostel bed availability.
+              </span>
+            </div>
+
+            <div class="wing-body">
+              <div class="wing-info">
+                <h3 id="girlsTitle">Girls Hostel Accommodation</h3>
+                <p id="girlsDescription">
+                  Accommodation option for female students located at Pani Tanki, N. College, Boring Road, Anandpuri, Patna. Connect with our team for current room availability, fee details, and admission guidance.
+                </p>
+
+                <div class="wing-actions">
+                  <button type="button" class="btn btn-purple" data-inquire-hostel="Girls Hostel">
+                    <i class="fa-solid fa-file-pen" aria-hidden="true"></i> Girls Admission Inquiry
+                  </button>
+                  <a href="https://wa.me/918709864804" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" id="girlsWhatsappBtn">
+                    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp (Girls Hostel)
+                  </a>
+                </div>
+              </div>
+
+              <div class="wing-rooms-box">
+                <h4>Room Categories for Girls</h4>
+                <div class="wing-room-list" id="girlsRoomList"></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rooms & Pricing Section -->
+    <section class="section" id="rooms">
+      <div class="container">
+        <div class="section-head-split">
+          <div>
+            <span class="section-kicker">ROOMS &amp; PRICING</span>
+            <h2 class="section-title">Available Room Categories</h2>
+            <p class="section-lead">Browse sharing and AC/Non-AC room categories. Pricing is displayed only when published by management.</p>
+          </div>
+
+          <div class="filter-pills" id="roomFilterPills" role="tablist" aria-label="Filter rooms">
+            <button type="button" class="filter-pill active" data-room-filter="All">All Rooms</button>
+            <button type="button" class="filter-pill" data-room-filter="Boys">Boys</button>
+            <button type="button" class="filter-pill" data-room-filter="Girls">Girls</button>
+          </div>
+        </div>
+
+        <div class="rooms-grid" id="roomsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Facilities & Amenities Section -->
+    <section class="section section--navy" id="facilities">
+      <div class="container">
+        <div class="section-head-center">
+          <span class="section-kicker section-kicker--light">FACILITIES &amp; AMENITIES</span>
+          <h2 class="section-title section-title--light">Hostel Facilities</h2>
+          <p class="section-lead section-lead--light">
+            Confirmed available amenities are marked as Available. Categories awaiting owner confirmation are clearly marked so you can verify directly with management.
+          </p>
+        </div>
+
+        <div class="facilities-grid" id="facilitiesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Photo Gallery Section -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-head-split">
+          <div>
+            <span class="section-kicker">PHOTO GALLERY</span>
+            <h2 class="section-title">Explore the Hostel</h2>
+            <p class="section-lead">Click any image to open the full-screen lightbox view.</p>
+          </div>
+
+          <div class="filter-pills" id="galleryFilterPills" role="tablist" aria-label="Filter gallery">
+            <button type="button" class="filter-pill active" data-gallery-filter="All">All</button>
+            <button type="button" class="filter-pill" data-gallery-filter="Boys Hostel">Boys Hostel</button>
+            <button type="button" class="filter-pill" data-gallery-filter="Girls Hostel">Girls Hostel</button>
+            <button type="button" class="filter-pill" data-gallery-filter="Rooms">Rooms</button>
+            <button type="button" class="filter-pill" data-gallery-filter="Common Areas">Common Areas</button>
+            <button type="button" class="filter-pill" data-gallery-filter="Food and Dining">Food and Dining</button>
+          </div>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- Google Reviews Section (Strictly Verified Rating Only) -->
+    <section class="section section--tinted" id="reviews">
+      <div class="container">
+        <div class="google-rating-banner">
+          <div class="rating-left">
+            <span class="section-kicker">GOOGLE RATING</span>
+            <h2 class="section-title">Verified Google Listing Rating</h2>
+            <p class="section-lead">
+              View authentic ratings and feedback from students and visitors directly on our official Google Maps listing.
+            </p>
+          </div>
+
+          <div class="rating-right">
+            <div class="google-score-card">
+              <div class="google-score-main">
+                <span class="google-score-num" id="reviewsScore">4.6/5</span>
+                <div class="google-stars" aria-label="4.6 out of 5 stars">
+                  <i class="fa-solid fa-star" aria-hidden="true"></i>
+                  <i class="fa-solid fa-star" aria-hidden="true"></i>
+                  <i class="fa-solid fa-star" aria-hidden="true"></i>
+                  <i class="fa-solid fa-star" aria-hidden="true"></i>
+                  <i class="fa-solid fa-star-half-stroke" aria-hidden="true"></i>
+                </div>
+                <span class="google-score-count" id="reviewsCount">Based on 19 Reviews</span>
+              </div>
+              <a href="https://www.google.com/maps/search/?api=1&query=Priyanka+Girls+and+Boys+Hostel+Patna+Bihar" target="_blank" rel="noopener noreferrer" id="viewOnGoogleBtn" class="btn btn-navy btn-lg">
+                <i class="fa-brands fa-google" aria-hidden="true"></i> View on Google
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admission Inquiry System -->
+    <section class="section" id="inquiry">
+      <div class="container inquiry-layout">
+        <div class="inquiry-intro">
+          <span class="section-kicker">ADMISSION INQUIRY</span>
+          <h2 class="section-title">Request Room Availability &amp; Admission Details</h2>
+          <p class="section-lead">
+            Fill out your details below. Your inquiry is saved securely in our system, and you can also follow up immediately on WhatsApp.
+          </p>
+
+          <div class="inquiry-steps">
+            <div class="step-row">
+              <span class="step-num">1</span>
+              <div>
+                <h3>Submit Inquiry</h3>
+                <p>Choose Boys or Girls Hostel, preferred room type, and expected joining date.</p>
+              </div>
+            </div>
+            <div class="step-row">
+              <span class="step-num">2</span>
+              <div>
+                <h3>Get Confirmation</h3>
+                <p>Receive instant confirmation that your request was saved in our database.</p>
+              </div>
+            </div>
+            <div class="step-row">
+              <span class="step-num">3</span>
+              <div>
+                <h3>Chat on WhatsApp</h3>
+                <p>Optionally send your pre-filled details to +91 87098 64804 for faster response.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="inquiry-card">
+          <form id="admissionForm" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="inqFullName">Full Name <span class="req">*</span></label>
+                <input type="text" id="inqFullName" name="full_name" placeholder="Enter student full name" required minlength="2" maxlength="100" />
+              </div>
+
+              <div class="form-group">
+                <label for="inqMobile">Mobile Number <span class="req">*</span></label>
+                <input type="tel" id="inqMobile" name="mobile_number" placeholder="10-digit mobile number" required maxlength="20" />
+              </div>
+
+              <div class="form-group">
+                <label for="inqHostel">Hostel Preference <span class="req">*</span></label>
+                <select id="inqHostel" name="hostel_preference" required>
+                  <option value="Boys Hostel">Boys Hostel</option>
+                  <option value="Girls Hostel">Girls Hostel</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="inqRoom">Room Preference</label>
+                <select id="inqRoom" name="room_preference">
+                  <option value="">Any / Not Sure Yet</option>
+                </select>
+              </div>
+
+              <div class="form-group form-group--full">
+                <label for="inqJoiningDate">Expected Joining Date</label>
+                <input type="date" id="inqJoiningDate" name="joining_date" />
+              </div>
+
+              <div class="form-group form-group--full">
+                <label for="inqMessage">Additional Message</label>
+                <textarea id="inqMessage" name="message" rows="3" placeholder="Any questions about room availability, fees, or visiting time..." maxlength="1500"></textarea>
+              </div>
+            </div>
+
+            <div class="form-feedback hidden" id="inquiryError" role="alert"></div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-purple btn-lg btn-block" id="inquirySubmitBtn">
+                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Submit Admission Inquiry
+              </button>
+              <a href="https://wa.me/918709864804" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg btn-block" id="inquiryDirectWhatsappBtn">
+                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Quick Inquiry on WhatsApp
+              </a>
+            </div>
+          </form>
+
+          <!-- Success confirmation state -->
+          <div class="inquiry-success hidden" id="inquirySuccess" role="status">
+            <div class="success-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></div>
+            <h3>Admission Inquiry Saved!</h3>
+            <p id="inquirySuccessText">Your inquiry has been recorded securely. Our team will contact you soon.</p>
+            <div class="success-actions">
+              <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg" id="inquiryPostWhatsappBtn">
+                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Send Details on WhatsApp
+              </a>
+              <button type="button" class="btn btn-outline-navy" id="inquiryAnotherBtn">Submit Another Inquiry</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Google Maps Section -->
+    <section class="section section--tinted" id="contact">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">CONTACT &amp; LOCATION</span>
+          <h2 class="section-title">Visit or Contact Us</h2>
+          <p class="section-lead" id="contactAddressLead">Pani Tanki, N. College, Boring Road, Anandpuri, Patna, Bihar 800013.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-left">
+            <div class="contact-info-card">
+              <h3 id="contactSiteName">Priyanka Girls and Boys Hostel</h3>
+
+              <div class="contact-row">
+                <span class="contact-icon" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
+                <div>
+                  <span class="contact-label">ADDRESS</span>
+                  <p id="contactAddressText">Pani Tanki, N. College, Boring Road, Anandpuri, Patna, Bihar 800013</p>
+                </div>
+              </div>
+
+              <div class="contact-row">
+                <span class="contact-icon" aria-hidden="true"><i class="fa-solid fa-phone"></i></span>
+                <div>
+                  <span class="contact-label">PHONE</span>
+                  <p><a href="tel:+918709864804" id="contactPhoneLink" class="inline-link">087098 64804</a></p>
+                </div>
+              </div>
+
+              <div class="contact-row">
+                <span class="contact-icon" aria-hidden="true"><i class="fa-brands fa-whatsapp"></i></span>
+                <div>
+                  <span class="contact-label">WHATSAPP</span>
+                  <p><a href="https://wa.me/918709864804" target="_blank" rel="noopener noreferrer" id="contactWhatsappTextLink" class="inline-link">+91 87098 64804</a></p>
+                </div>
+              </div>
+
+              <div class="contact-action-row">
+                <a href="tel:+918709864804" id="contactCallBtn" class="btn btn-navy">
+                  <i class="fa-solid fa-phone" aria-hidden="true"></i> Call Now
+                </a>
+                <a href="https://wa.me/918709864804" target="_blank" rel="noopener noreferrer" id="contactWhatsappBtn" class="btn btn-whatsapp">
+                  <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp
+                </a>
+                <a href="https://www.google.com/maps/search/?api=1&query=Priyanka+Girls+and+Boys+Hostel+Patna+Bihar" target="_blank" rel="noopener noreferrer" id="contactMapsBtn" class="btn btn-outline-navy">
+                  <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Google Maps
+                </a>
+              </div>
+            </div>
+
+            <!-- Quick Contact Form -->
+            <div class="contact-form-card">
+              <h3>Send a Quick Message</h3>
+              <form id="quickContactForm" novalidate>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="contactName">Your Name <span class="req">*</span></label>
+                    <input type="text" id="contactName" name="full_name" placeholder="Full name" required minlength="2" maxlength="100" />
+                  </div>
+                  <div class="form-group">
+                    <label for="contactPhone">Mobile Number <span class="req">*</span></label>
+                    <input type="tel" id="contactPhone" name="mobile_number" placeholder="10-digit mobile" required maxlength="20" />
+                  </div>
+                  <div class="form-group form-group--full">
+                    <label for="contactMsg">Message <span class="req">*</span></label>
+                    <textarea id="contactMsg" name="message" rows="3" placeholder="Write your question..." required maxlength="1500"></textarea>
+                  </div>
+                </div>
+                <div class="form-feedback hidden" id="contactFormFeedback" role="alert"></div>
+                <button type="submit" class="btn btn-purple btn-block" id="contactSubmitBtn">
+                  <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Send Message
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <div class="map-card">
+            <iframe
+              id="googleMapFrame"
+              title="Priyanka Girls and Boys Hostel on Google Maps"
+              src="https://www.google.com/maps?q=Priyanka+Girls+and+Boys+Hostel,+Pani+Tanki,+N.+College,+Boring+Road,+Anandpuri,+Patna,+Bihar+800013&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <span class="brand-mark" aria-hidden="true">P</span>
+            <div>
+              <strong id="footerSiteName">Priyanka Girls and Boys Hostel</strong>
+              <span class="footer-sub">Anandpuri · Boring Road · Patna</span>
+            </div>
+          </div>
+          <p class="footer-desc">
+            Boys and Girls student accommodation at Pani Tanki, N. College, Boring Road, Anandpuri, Patna, Bihar 800013.
+          </p>
+        </div>
+
+        <div>
+          <h4>QUICK LINKS</h4>
+          <ul class="footer-links">
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#boys-hostel">Boys Hostel</a></li>
+            <li><a href="#girls-hostel">Girls Hostel</a></li>
+            <li><a href="#rooms">Rooms &amp; Pricing</a></li>
+            <li><a href="#facilities">Facilities</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#inquiry">Admission Inquiry</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>CONTACT</h4>
+          <ul class="footer-contact">
+            <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span id="footerAddress">Pani Tanki, N. College, Boring Road, Anandpuri, Patna, Bihar 800013</span></li>
+            <li><i class="fa-solid fa-phone" aria-hidden="true"></i> <a href="tel:+918709864804" id="footerPhone">+91 87098 64804</a></li>
+            <li><i class="fa-solid fa-star" aria-hidden="true"></i> <span id="footerRating">Google Rating: 4.6/5 (19 Reviews)</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="footerYear">2026</span> Priyanka Girls and Boys Hostel. All rights reserved.</span>
+        <a href="/admin" class="footer-admin-link"><i class="fa-solid fa-lock" aria-hidden="true"></i> Owner Admin</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a
+    href="https://wa.me/918709864804"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="floating-whatsapp"
+    id="floatingWhatsapp"
+    aria-label="Chat With Us on WhatsApp"
+  >
+    <span class="whatsapp-tooltip" role="tooltip">Chat With Us</span>
+    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+  </a>
+
+  <!-- Gallery Lightbox Modal -->
+  <div class="lightbox hidden" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Gallery image viewer">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close lightbox">
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous image">
+      <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+    </button>
+    <figure class="lightbox-figure">
+      <img src="" alt="" id="lightboxImg" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next image">
+      <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

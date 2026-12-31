@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Owner Admin Dashboard · Priyanka Girls and Boys Hostel</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+  <!-- Toast Container -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <!-- Login View -->
+  <section class="login-screen" id="loginScreen">
+    <div class="login-card">
+      <div class="login-brand">
+        <span class="brand-mark">P</span>
+        <div>
+          <h1>Owner Admin Panel</h1>
+          <p>Priyanka Girls and Boys Hostel · Patna</p>
+        </div>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="loginUsername">Username</label>
+          <input type="text" id="loginUsername" name="username" autocomplete="username" placeholder="admin" required />
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" name="password" autocomplete="current-password" placeholder="Enter password" required />
+        </div>
+        <div class="alert alert-error hidden" id="loginError" role="alert"></div>
+        <button type="submit" class="btn btn-purple btn-block" id="loginSubmitBtn">
+          <i class="fa-solid fa-right-to-bracket"></i> Sign In to Dashboard
+        </button>
+      </form>
+
+      <div class="login-footer">
+        <a href="/"><i class="fa-solid fa-arrow-left"></i> Back to Public Website</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Admin App Shell -->
+  <div class="admin-shell hidden" id="adminShell">
+    <!-- Mobile Topbar -->
+    <header class="mobile-bar">
+      <button type="button" class="icon-btn" id="sidebarToggle" aria-label="Open admin menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <strong>Hostel Admin</strong>
+      <a href="/?preview=1" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">Preview</a>
+    </header>
+    <div class="sidebar-backdrop hidden" id="sidebarBackdrop"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="adminSidebar">
+      <div class="sidebar-head">
+        <span class="brand-mark">P</span>
+        <div>
+          <strong>Priyanka Hostel</strong>
+          <span>Owner Dashboard</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Admin sections">
+        <button type="button" class="nav-item active" data-tab="overview">
+          <i class="fa-solid fa-chart-pie"></i> Overview
+        </button>
+        <button type="button" class="nav-item" data-tab="inquiries">
+          <i class="fa-solid fa-inbox"></i> Inquiries
+        </button>
+        <button type="button" class="nav-item" data-tab="content">
+          <i class="fa-solid fa-pen-to-square"></i> Website Content
+        </button>
+        <button type="button" class="nav-item" data-tab="rooms">
+          <i class="fa-solid fa-bed"></i> Rooms &amp; Pricing
+        </button>
+        <button type="button" class="nav-item" data-tab="facilities">
+          <i class="fa-solid fa-list-check"></i> Facilities
+        </button>
+        <button type="button" class="nav-item" data-tab="gallery">
+          <i class="fa-solid fa-images"></i> Photo Gallery
+        </button>
+        <button type="button" class="nav-item" data-tab="whatsapp">
+          <i class="fa-brands fa-whatsapp"></i> WhatsApp Settings
+        </button>
+        <button type="button" class="nav-item" data-tab="security">
+          <i class="fa-solid fa-shield-halved"></i> Security &amp; Backups
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="admin-user-pill">
+          <i class="fa-solid fa-user-shield"></i>
+          <span id="adminUsernameLabel">admin</span>
+        </div>
+        <button type="button" class="btn btn-outline btn-block" id="logoutBtn">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <div>
+          <h2 id="tabTitle">Dashboard Overview</h2>
+          <p id="tabSubtitle">Monitor inquiries and manage your live hostel website.</p>
+        </div>
+        <div class="admin-topbar-actions">
+          <a href="/?preview=1" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            <i class="fa-solid fa-eye"></i> Preview Website
+          </a>
+          <a href="/" target="_blank" rel="noopener noreferrer" class="btn btn-navy">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Site
+          </a>
+        </div>
+      </div>
+
+      <!-- TAB 1: OVERVIEW -->
+      <section class="tab-panel" id="tab-overview">
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <div class="panel-card">
+          <div class="panel-head">
+            <h3>Recent Admission &amp; Contact Inquiries</h3>
+            <button type="button" class="btn btn-sm btn-purple" data-jump-tab="inquiries">Manage All Inquiries</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Mobile</th>
+                  <th>Hostel</th>
+                  <th>Room</th>
+                  <th>Status</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody id="recentInquiriesBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: INQUIRIES -->
+      <section class="tab-panel hidden" id="tab-inquiries">
+        <div class="panel-card">
+          <div class="filters-bar">
+            <input type="search" id="inqSearch" placeholder="Search by name, mobile, or message..." />
+            <select id="inqHostelFilter">
+              <option value="All">All Hostels</option>
+              <option value="Boys Hostel">Boys Hostel</option>
+              <option value="Girls Hostel">Girls Hostel</option>
+              <option value="General Inquiry">General Inquiry</option>
+            </select>
+            <select id="inqStatusFilter">
+              <option value="All">All Statuses</option>
+              <option value="New">New</option>
+              <option value="Contacted">Contacted</option>
+              <option value="Confirmed">Confirmed</option>
+              <option value="Archived">Archived</option>
+            </select>
+          </div>
+
+          <div class="inquiry-cards" id="inquiriesList"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: WEBSITE CONTENT -->
+      <section class="tab-panel hidden" id="tab-content">
+        <div class="publish-bar">
+          <div>
+            <span class="status-badge" id="contentDraftBadge">All changes published</span>
+          </div>
+          <div class="publish-actions">
+            <button type="button" class="btn btn-outline" id="contentCancelBtn">Cancel Changes</button>
+            <button type="button" class="btn btn-navy" id="contentSaveBtn">Save Changes</button>
+            <a href="/?preview=1" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Preview Website</a>
+            <button type="button" class="btn btn-purple" id="contentPublishBtn">Publish Changes</button>
+          </div>
+        </div>
+
+        <form id="contentForm" class="editor-grid">
+          <div class="panel-card">
+            <h3>Identity &amp; Hero</h3>
+            <div class="form-grid">
+              <div class="field">
+                <label for="cSiteName">Website Name</label>
+                <input type="text" id="cSiteName" name="site_name" />
+              </div>
+              <div class="field">
+                <label for="cTagline">Tagline</label>
+                <input type="text" id="cTagline" name="tagline" />
+              </div>
+              <div class="field">
+                <label for="cLogoUrl">Logo URL (leave blank for monogram)</label>
+                <input type="text" id="cLogoUrl" name="logo_url" />
+                <input type="file" id="cLogoFile" accept="image/jpeg,image/png,image/webp" class="file-input-sm" />
+              </div>
+              <div class="field">
+                <label for="cHeroImgUrl">Hero Background Image URL</label>
+                <input type="text" id="cHeroImgUrl" name="hero_image_url" />
+                <input type="file" id="cHeroImgFile" accept="image/jpeg,image/png,image/webp" class="file-input-sm" />
+              </div>
+              <div class="field field--full">
+                <label for="cHeroHeading">Homepage Heading</label>
+                <input type="text" id="cHeroHeading" name="hero_heading" />
+              </div>
+              <div class="field field--full">
+                <label for="cHeroSubtitle">Homepage Description / Subtitle</label>
+                <textarea id="cHeroSubtitle" name="hero_subtitle" rows="2"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3>About Us &amp; Hostel Rules</h3>
+            <div class="form-grid">
+              <div class="field field--full">
+                <label for="cAboutHeading">About Heading</label>
+                <input type="text" id="cAboutHeading" name="about_heading" />
+              </div>
+              <div class="field field--full">
+                <label for="cAboutText">About Us Content</label>
+                <textarea id="cAboutText" name="about_text" rows="4"></textarea>
+              </div>
+              <div class="field field--full">
+                <label for="cAboutImgUrl">About Section Image URL</label>
+                <input type="text" id="cAboutImgUrl" name="about_image_url" />
+                <input type="file" id="cAboutImgFile" accept="image/jpeg,image/png,image/webp" class="file-input-sm" />
+              </div>
+              <div class="field field--full">
+                <label for="cHostelRules">Hostel Rules (one rule per line)</label>
+                <textarea id="cHostelRules" name="hostel_rules" rows="3"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3>Boys Hostel &amp; Girls Hostel Sections</h3>
+            <div class="form-grid">
+              <div class="field field--full">
+                <label for="cBoysTitle">Boys Hostel Heading</label>
+                <input type="text" id="cBoysTitle" name="boys_title" />
+              </div>
+              <div class="field field--full">
+                <label for="cBoysDesc">Boys Hostel Content</label>
+                <textarea id="cBoysDesc" name="boys_description" rows="3"></textarea>
+              </div>
+              <div class="field field--full">
+                <label for="cBoysAvail">Boys Availability Note</label>
+                <input type="text" id="cBoysAvail" name="boys_availability_note" />
+              </div>
+
+              <div class="field field--full">
+                <label for="cGirlsTitle">Girls Hostel Heading</label>
+                <input type="text" id="cGirlsTitle" name="girls_title" />
+              </div>
+              <div class="field field--full">
+                <label for="cGirlsDesc">Girls Hostel Content</label>
+                <textarea id="cGirlsDesc" name="girls_description" rows="3"></textarea>
+              </div>
+              <div class="field field--full">
+                <label for="cGirlsAvail">Girls Availability Note</label>
+                <input type="text" id="cGirlsAvail" name="girls_availability_note" />
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3>Contact, Business Hours &amp; SEO</h3>
+            <div class="form-grid">
+              <div class="field">
+                <label for="cPhone">Phone Number</label>
+                <input type="text" id="cPhone" name="phone" />
+              </div>
+              <div class="field">
+                <label for="cPhoneDisplay">Display Phone</label>
+                <input type="text" id="cPhoneDisplay" name="phone_display" />
+              </div>
+              <div class="field field--full">
+                <label for="cAddress">Address</label>
+                <input type="text" id="cAddress" name="address" />
+              </div>
+              <div class="field field--full">
+                <label for="cHours">Business Hours</label>
+                <input type="text" id="cHours" name="business_hours" />
+              </div>
+              <div class="field field--full">
+                <label for="cSeoTitle">SEO Page Title</label>
+                <input type="text" id="cSeoTitle" name="seo_title" />
+              </div>
+              <div class="field field--full">
+                <label for="cSeoDesc">SEO Meta Description</label>
+                <textarea id="cSeoDesc" name="seo_description" rows="2"></textarea>
+              </div>
+              <div class="field field--full">
+                <label for="cSeoKeywords">SEO Keywords</label>
+                <input type="text" id="cSeoKeywords" name="seo_keywords" />
+              </div>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- TAB 4: ROOMS MANAGEMENT -->
+      <section class="tab-panel hidden" id="tab-rooms">
+        <div class="panel-card">
+          <div class="panel-head">
+            <h3 id="roomFormHeading">Add New Room Category</h3>
+            <button type="button" class="btn btn-sm btn-outline hidden" id="roomResetBtn">Cancel Edit</button>
+          </div>
+
+          <form id="roomForm" class="form-grid">
+            <input type="hidden" id="roomId" />
+            <div class="field">
+              <label for="rName">Room Name *</label>
+              <input type="text" id="rName" placeholder="e.g., Double Sharing AC" required />
+            </div>
+            <div class="field">
+              <label for="rCategory">Category</label>
+              <input type="text" id="rCategory" placeholder="e.g., Double Sharing" />
+            </div>
+            <div class="field">
+              <label for="rWing">Hostel Wing</label>
+              <select id="rWing">
+                <option value="Both">Boys &amp; Girls (Both)</option>
+                <option value="Boys">Boys Hostel Only</option>
+                <option value="Girls">Girls Hostel Only</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="rRent">Monthly Rent (blank = Contact for pricing)</label>
+              <input type="text" id="rRent" placeholder="e.g., ₹6,500 / month or leave blank" />
+            </div>
+            <div class="field">
+              <label for="rAvailability">Availability Status</label>
+              <select id="rAvailability">
+                <option value="Inquire for Availability">Inquire for Availability</option>
+                <option value="Available">Available</option>
+                <option value="Limited Beds">Limited Beds</option>
+                <option value="Waitlist / Full">Waitlist / Full</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="rSort">Sort Order</label>
+              <input type="number" id="rSort" value="0" />
+            </div>
+            <div class="field field--full">
+              <label for="rDesc">Room Description</label>
+              <textarea id="rDesc" rows="2" placeholder="Describe room setup and features..."></textarea>
+            </div>
+            <div class="field">
+              <label for="rImageUrl">Image URL (optional)</label>
+              <input type="text" id="rImageUrl" placeholder="https://... or upload below" />
+            </div>
+            <div class="field">
+              <label for="rImageFile">Upload Room Photo (JPG, PNG, WebP)</label>
+              <input type="file" id="rImageFile" accept="image/jpeg,image/png,image/webp" />
+            </div>
+            <div class="field field--full">
+              <button type="submit" class="btn btn-purple" id="roomSubmitBtn">
+                <i class="fa-solid fa-plus"></i> Save Room Category
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel-card">
+          <h3>Existing Room Categories</h3>
+          <div class="admin-rooms-grid" id="adminRoomsList"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: FACILITIES -->
+      <section class="tab-panel hidden" id="tab-facilities">
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h3>Manage Facilities &amp; Amenities</h3>
+              <p class="muted-note">Only activated facilities appear as "Available" on the public website. Unconfirmed facilities are marked as "Confirm with Management".</p>
+            </div>
+            <button type="button" class="btn btn-purple" id="saveFacilitiesBtn">
+              <i class="fa-solid fa-check"></i> Save Facilities
+            </button>
+          </div>
+          <div class="facilities-editor" id="facilitiesEditorList"></div>
+        </div>
+      </section>
+
+      <!-- TAB 6: GALLERY -->
+      <section class="tab-panel hidden" id="tab-gallery">
+        <div class="panel-card">
+          <h3>Upload Photo to Gallery</h3>
+          <form id="galleryUploadForm" class="form-grid">
+            <div class="field">
+              <label for="gCategory">Category</label>
+              <select id="gCategory">
+                <option value="Boys Hostel">Boys Hostel</option>
+                <option value="Girls Hostel">Girls Hostel</option>
+                <option value="Rooms">Rooms</option>
+                <option value="Common Areas">Common Areas</option>
+                <option value="Food and Dining">Food and Dining</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="gCaption">Caption</label>
+              <input type="text" id="gCaption" placeholder="e.g., Clean student study room" />
+            </div>
+            <div class="field field--full">
+              <label for="gImageFile">Choose Image (JPG, PNG, WebP, max 5MB)</label>
+              <input type="file" id="gImageFile" accept="image/jpeg,image/png,image/webp" required />
+            </div>
+            <div class="field field--full">
+              <button type="submit" class="btn btn-purple">
+                <i class="fa-solid fa-upload"></i> Upload Photo
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel-card">
+          <h3>Gallery Photos</h3>
+          <div class="admin-gallery-grid" id="adminGalleryList"></div>
+        </div>
+      </section>
+
+      <!-- TAB 7: WHATSAPP SETTINGS -->
+      <section class="tab-panel hidden" id="tab-whatsapp">
+        <div class="publish-bar">
+          <div>
+            <span class="status-badge" id="waDraftBadge">All changes published</span>
+          </div>
+          <div class="publish-actions">
+            <button type="button" class="btn btn-outline" id="waCancelBtn">Cancel Changes</button>
+            <button type="button" class="btn btn-navy" id="waSaveBtn">Save Changes</button>
+            <a href="/?preview=1" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Preview Website</a>
+            <button type="button" class="btn btn-purple" id="waPublishBtn">Publish Changes</button>
+          </div>
+        </div>
+
+        <div class="wa-settings-layout">
+          <form id="whatsappForm" class="panel-card">
+            <h3>WhatsApp Configuration</h3>
+            <div class="form-grid">
+              <div class="field">
+                <label for="waNumber">Main WhatsApp Number</label>
+                <input type="text" id="waNumber" placeholder="+91 87098 64804" />
+              </div>
+              <div class="field">
+                <label class="toggle-label">
+                  <input type="checkbox" id="waFloatingEnabled" />
+                  <span>Enable Floating WhatsApp Icon on Public Site</span>
+                </label>
+              </div>
+              <div class="field field--full">
+                <label for="waDefaultMsg">Floating Icon Default Message</label>
+                <textarea id="waDefaultMsg" rows="6"></textarea>
+              </div>
+              <div class="field field--full">
+                <label for="waHomepageMsg">Homepage Button Message</label>
+                <textarea id="waHomepageMsg" rows="3"></textarea>
+              </div>
+              <div class="field field--full">
+                <label for="waBoysMsg">Boys Hostel Inquiry Message</label>
+                <textarea id="waBoysMsg" rows="3"></textarea>
+              </div>
+              <div class="field field--full">
+                <label for="waGirlsMsg">Girls Hostel Inquiry Message</label>
+                <textarea id="waGirlsMsg" rows="3"></textarea>
+              </div>
+              <div class="field field--full">
+                <label for="waRoomMsg">Room Inquiry Message (use <code>{room_name}</code>)</label>
+                <textarea id="waRoomMsg" rows="3"></textarea>
+              </div>
+              <div class="field field--full">
+                <label for="waAdmissionMsg">Admission Inquiry Message</label>
+                <textarea id="waAdmissionMsg" rows="3"></textarea>
+              </div>
+              <div class="field field--full">
+                <label for="waContactMsg">Contact Section Message</label>
+                <textarea id="waContactMsg" rows="3"></textarea>
+              </div>
+            </div>
+          </form>
+
+          <div class="panel-card wa-preview-card">
+            <h3>Live Message Preview</h3>
+            <div class="field">
+              <label for="waPreviewSelect">Preview Template</label>
+              <select id="waPreviewSelect">
+                <option value="default_message">Floating WhatsApp Icon</option>
+                <option value="homepage_message">Homepage Button</option>
+                <option value="boys_message">Boys Hostel Inquiry</option>
+                <option value="girls_message">Girls Hostel Inquiry</option>
+                <option value="room_message">Room Inquiry</option>
+                <option value="admission_message">Admission Inquiry</option>
+                <option value="contact_message">Contact Inquiry</option>
+              </select>
+            </div>
+            <div class="wa-chat-mockup">
+              <div class="wa-chat-header">
+                <i class="fa-brands fa-whatsapp"></i>
+                <span id="waPreviewTarget">+91 87098 64804</span>
+              </div>
+              <pre class="wa-chat-bubble" id="waPreviewText"></pre>
+            </div>
+            <a href="#" target="_blank" rel="noopener noreferrer" id="waTestLink" class="btn btn-whatsapp btn-block">
+              <i class="fa-brands fa-whatsapp"></i> Test in WhatsApp
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 8: SECURITY & BACKUPS -->
+      <section class="tab-panel hidden" id="tab-security">
+        <div class="editor-grid">
+          <div class="panel-card">
+            <h3>Change Owner Password</h3>
+            <form id="passwordForm" class="form-grid">
+              <div class="field field--full">
+                <label for="currPass">Current Password</label>
+                <input type="password" id="currPass" required />
+              </div>
+              <div class="field field--full">
+                <label for="newPass">New Password (min 8 characters)</label>
+                <input type="password" id="newPass" minlength="8" required />
+              </div>
+              <div class="field field--full">
+                <label for="confirmPass">Confirm New Password</label>
+                <input type="password" id="confirmPass" minlength="8" required />
+              </div>
+              <div class="field field--full">
+                <button type="submit" class="btn btn-purple">
+                  <i class="fa-solid fa-key"></i> Update Password
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h3>Database Backup &amp; Recovery</h3>
+                <p class="muted-note">Create online SQLite backups, download snapshots, or restore cleanly.</p>
+              </div>
+              <button type="button" class="btn btn-navy" id="createBackupBtn">
+                <i class="fa-solid fa-database"></i> Create Backup
+              </button>
+            </div>
+            <div class="backup-list" id="backupList"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>
